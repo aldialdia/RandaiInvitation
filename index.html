@@ -3,359 +3,790 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Undangan Pergelaran Randai - Umbuik Mudo</title>
-    <!-- Import Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <title>Invitation Pergelaran Randai - Umbuik Mudo | X.E10</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
     
     <style>
         :root {
             --gold: #d4af37;
-            --text-light: #f8f8f8;
+            --gold-bright: #f3d266;
+            --text-white: #ffffff;
+            --text-cream: #f8f1e5;
         }
 
-        body, html {
+        * {
             margin: 0;
             padding: 0;
-            font-family: 'Playfair Display', serif;
-            color: var(--text-light);
-            background-color: #5c2018; /* Warna cadangan jika gambar gagal dimuat */
-            scroll-behavior: smooth;
-            position: relative;
+            box-sizing: border-box;
         }
 
-        /* ==== GANTI NAMA FILE BACKGROUND DI BAWAH INI ==== */
-        .background-container {
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--text-white);
+            background-color: #4a1e18;
+            overflow-x: hidden;
+        }
+
+        /* ================= BACKGROUND ASLI (bg.jpg) TANPA KARTU KOTAK ================= */
+        .bg-fixed {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background-image: url('bg.jpg');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
-            z-index: 0;
-            /* Opsional: Tambahkan overlay gelap agar teks lebih mudah dibaca */
-            background-color: rgba(92, 32, 24, 0.85);
-            background-blend-mode: multiply;
+            background-repeat: no-repeat;
+            z-index: -2;
         }
 
-        section {
-            position: relative;
-            z-index: 1;
-            min-height: 100vh;
-            padding: 50px 20px;
-            box-sizing: border-box;
+        /* Vignette tipis hanya di tepi layar agar teks putih tetap tajam terbaca */
+        .bg-vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(40, 12, 10, 0.15) 0%, rgba(28, 8, 6, 0.55) 100%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ================= COVER PEMBUKA (BUKA UNDANGAN + AUTOPLAY MUSIK) ================= */
+        #cover-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background-image: linear-gradient(rgba(38, 12, 10, 0.65), rgba(38, 12, 10, 0.78)), url('bg.jpg');
+            background-size: cover;
+            background-position: center;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            max-width: 800px;
+            padding: 30px 20px;
+            transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+        }
+
+        #cover-screen.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .script-huge {
+            font-family: 'Great Vibes', cursive;
+            font-weight: normal;
+            font-size: 4.8rem;
+            line-height: 1.05;
+            color: var(--text-white);
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+        }
+
+        .script-title {
+            font-family: 'Great Vibes', cursive;
+            font-weight: normal;
+            font-size: 3.4rem;
+            line-height: 1.15;
+            color: var(--text-white);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .script-role {
+            font-family: 'Great Vibes', cursive;
+            font-weight: normal;
+            font-size: 2.35rem;
+            line-height: 1.1;
+            color: var(--text-white);
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+            margin-bottom: 4px;
+        }
+
+        .guest-wrap {
+            margin: 26px 0 22px 0;
+            padding: 14px 26px;
+            border-top: 1px solid rgba(212, 175, 55, 0.7);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.7);
+            background: rgba(35, 10, 8, 0.45);
+            backdrop-filter: blur(3px);
+        }
+
+        .guest-wrap p {
+            font-size: 1.05rem;
+            color: var(--text-cream);
+            margin-bottom: 4px;
+        }
+
+        .guest-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            letter-spacing: 0.5px;
+        }
+
+        .btn-gold-outline {
+            background: rgba(58, 18, 14, 0.75);
+            color: var(--gold-bright);
+            border: 1.5px solid var(--gold);
+            padding: 12px 34px;
+            border-radius: 50px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.25s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-gold-outline:hover {
+            background: var(--gold);
+            color: #2c0b08;
+        }
+
+        /* ================= SECTION UTAMA (LANGSUNG DI ATAS BG.JPG) ================= */
+        main {
+            width: 100%;
+            max-width: 720px;
             margin: 0 auto;
         }
 
-        /* Typography */
-        h1, h2, h3, .cursive {
-            font-family: 'Great Vibes', cursive;
-            font-weight: normal;
-        }
-
-        .title-main {
-            font-size: 5rem;
-            margin: 10px 0;
-            color: var(--text-light);
-        }
-
-        .title-gold {
-            color: var(--gold);
-        }
-
-        .subtitle {
-            font-size: 1.5rem;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-        }
-
-        /* Style untuk Lingkaran Emas di Halaman Utama */
-        .gold-circle {
-            border: 3px solid var(--gold);
-            border-radius: 50%;
-            width: 250px;
-            height: 250px;
+        section {
+            min-height: 100svh;
+            padding: 55px 22px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            margin: 30px auto;
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+            text-align: center;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
         }
 
-        .gold-circle h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            margin: 0;
+        .header-row {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-top: -8px;
+        }
+
+        .header-row .sub-left {
+            font-size: 1.45rem;
+            font-weight: 600;
+        }
+
+        .header-row .sub-right {
+            font-size: 2.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .date-line {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 12px 0 8px 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* Lingkaran Emas Umbuik Mudo (Persis Gambar 4) */
+        .gold-ring {
+            width: 225px;
+            height: 225px;
+            border-radius: 50%;
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.45), inset 0 0 18px rgba(212, 175, 55, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 18px auto 22px auto;
+        }
+
+        .gold-ring span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.15rem;
+            font-weight: 600;
             color: var(--gold);
             letter-spacing: 2px;
+            line-height: 1.15;
+        }
+
+        .info-text {
+            font-size: 1.3rem;
+            line-height: 1.5;
+        }
+
+        .lokasi-label {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-top: 14px;
             text-transform: uppercase;
         }
 
-        .date-box {
-            font-size: 1.4rem;
-            margin: 20px 0;
-            letter-spacing: 2px;
+        /* Bagian 2: Bismillah, Sinopsis, Pelindung & Pantun (Persis Gambar 2) */
+        .bismillah {
+            font-size: 2.4rem;
+            margin-bottom: 6px;
         }
 
-        p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin: 10px 0;
+        .salam-text {
+            font-size: 1.15rem;
+            line-height: 1.45;
+            max-width: 560px;
+            margin-bottom: 14px;
         }
 
-        /* Grid untuk Struktur & Cast */
-        .grid-2 {
+        .sinopsis-text {
+            font-size: 1.15rem;
+            line-height: 1.5;
+            max-width: 580px;
+            margin: 10px 0 16px 0;
+        }
+
+        .pelindung-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .two-col-roles {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px 40px;
+            gap: 20px 36px;
             width: 100%;
-            margin-top: 30px;
+            max-width: 540px;
+            margin: 10px 0 20px 0;
         }
 
-        .role-box h3 {
-            font-size: 2.5rem;
-            margin: 0 0 5px 0;
-            color: var(--text-light);
+        .three-col-roles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px 16px;
+            width: 100%;
+            max-width: 680px;
+            margin: 18px 0;
         }
 
-        .role-box p {
-            margin: 0;
+        .role-person {
+            font-size: 1.12rem;
+            line-height: 1.35;
+        }
+
+        .pantun-block {
+            font-size: 1.12rem;
+            line-height: 1.48;
+            margin-top: 10px;
+        }
+
+        .maps-link {
+            color: var(--text-white);
+            text-decoration: underline;
             font-size: 1.1rem;
+            word-break: break-all;
         }
 
-        /* List detail untuk halaman terakhir */
-        .detail-list {
-            text-align: center;
+        .maps-link:hover {
+            color: var(--gold-bright);
+        }
+
+        /* Bagian 4: Kredit Tokoh & Tim (Persis Gambar 1) */
+        .credits-block {
+            font-size: 1.08rem;
+            line-height: 1.45;
+            max-width: 620px;
+        }
+
+        .credits-block .label-bold {
+            font-weight: 700;
+        }
+
+        .credits-group-head {
+            font-size: 1.22rem;
+            font-weight: 700;
+            margin: 14px 0 6px 0;
+        }
+
+        /* Countdown & Ucapan Transparan Menyatu dengan Background */
+        .countdown-transparent {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 18px 0 22px 0;
+        }
+
+        .cd-item {
+            min-width: 68px;
+            padding: 10px 8px;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            width: 76px;
+            height: 76px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(42, 12, 10, 0.35);
+        }
+
+        .cd-item span {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            line-height: 1;
+        }
+
+        .cd-item small {
+            font-size: 0.85rem;
+            margin-top: 3px;
+        }
+
+        .wish-form-clean {
             width: 100%;
-        }
-        
-        .detail-list p {
-            margin: 5px 0;
-            font-size: 1rem;
+            max-width: 460px;
+            margin-top: 12px;
+            text-align: left;
         }
 
-        .detail-list .role-title {
-            color: var(--gold);
-            font-style: italic;
+        .wish-input {
+            width: 100%;
+            background: rgba(36, 10, 8, 0.45);
+            border: 1px solid rgba(212, 175, 55, 0.75);
+            border-radius: 8px;
+            padding: 10px 14px;
+            color: var(--text-white);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
         }
 
-        .pantun {
-            font-style: italic;
-            margin: 20px 0;
-            padding: 20px;
-            border-top: 1px solid var(--gold);
-            border-bottom: 1px solid var(--gold);
+        .wish-input::placeholder {
+            color: rgba(255, 255, 255, 0.65);
         }
 
-        .arab {
-            font-size: 2rem;
-            margin-bottom: 10px;
+        .wish-input:focus {
+            outline: none;
+            border-color: var(--gold-bright);
         }
 
-        /* Animasi Fade In */
+        .radio-row {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .radio-row label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .wishes-scroll {
+            width: 100%;
+            max-width: 460px;
+            max-height: 190px;
+            overflow-y: auto;
+            margin-top: 18px;
+            text-align: left;
+        }
+
+        .wish-item {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+            background: rgba(36, 10, 8, 0.3);
+            margin-bottom: 6px;
+            border-radius: 6px;
+        }
+
+        /* Tombol Musik Melayang */
+        #music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(45, 13, 10, 0.8);
+            border: 1.5px solid var(--gold);
+            color: var(--gold-bright);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 950;
+        }
+
+        #music-btn.spin svg {
+            animation: spinMusic 4s linear infinite;
+        }
+
+        @keyframes spinMusic {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Animasi Fade-In Halus */
         .fade-in {
             opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 1s ease-out, transform 1s ease-out;
+            transform: translateY(24px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
         }
-
         .fade-in.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        @media (max-width: 600px) {
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
-            .title-main { font-size: 4rem; }
-            .gold-circle { width: 200px; height: 200px; }
-            .gold-circle h2 { font-size: 1.8rem; }
+        @media (max-width: 540px) {
+            .script-huge { font-size: 3.9rem; }
+            .three-col-roles { grid-template-columns: 1fr; gap: 16px; }
+            .two-col-roles { grid-template-columns: 1fr; gap: 16px; }
+            .gold-ring { width: 200px; height: 200px; }
+            .gold-ring span { font-size: 1.9rem; }
+            .cd-item { width: 66px; height: 66px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="background-container"></div>
+    <!-- BACKGROUND UTAMA DARI FILE bg.jpg -->
+    <div class="bg-fixed"></div>
+    <div class="bg-vignette"></div>
 
-    <!-- BAGIAN 1: COVER UNDANGAN (Sesuai Foto 1) -->
-    <section id="cover" class="fade-in">
-        <h1 class="title-main">Undangan</h1>
-        <div class="subtitle">Pergelaran Randai X.E10</div>
-        
-        <div class="date-box">
-            Minggu &nbsp;&nbsp; 22 &nbsp; 11 &nbsp; 2026
+    <!-- AUDIO LAGU -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- TOMBOL MUSIK -->
+    <button id="music-btn" title="Putar / Jeda Lagu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </button>
+
+    <!-- ==================== COVER OVERLAY ==================== -->
+    <div id="cover-screen">
+        <h1 class="script-huge">Invitation</h1>
+        <div class="header-row" style="margin-top: 2px;">
+            <span class="sub-left">Pergelaran Randai</span>
+            <span class="sub-right">X.E10</span>
         </div>
-        
-        <h2 class="cursive title-gold" style="font-size: 3rem; margin: 10px 0;">Carita Randai</h2>
-        
-        <div class="gold-circle">
-            <h2>UMBUIK</h2>
-            <h2>MUDO</h2>
+
+        <div class="guest-wrap">
+            <p>Kepada Yth.</p>
+            <div id="guest-name-target" class="guest-name"></div>
         </div>
 
-        <p>Pukul : 10.00 - selesai</p>
-        <br>
-        <p>Kepada Yth. Bapak Kepala Sekolah<br>SMAN Batusangkar</p>
-        <br>
-        <h3 style="font-family: 'Playfair Display', serif; letter-spacing: 2px; margin-bottom: 5px;">LOKASI</h3>
-        <p>SMAN 1 BATUSANGKAR</p>
-    </section>
+        <button id="btn-buka" class="btn-gold-outline">Buka Undangan</button>
+    </div>
 
-    <!-- BAGIAN 2: PENGANTAR & SINOPSIS (Sesuai Foto 3) -->
-    <section id="pengantar" class="fade-in">
-        <div class="arab">﷽</div>
-        <p>Assalamualaikum Warahmatullahi Wabarakatuh</p>
-        <p>Dengan memohon ridho Allah SWT. Kami mengundang bapak/ibu untuk menghadiri pengelaran randai kelas X.E10</p>
-        
-        <h1 class="title-main">Umbuik Mudo</h1>
-        
-        <p style="text-align: justify;">Menceritakan kisah seorang pemuda bernama umbuik Mudo yang berjuang menjaga harga diri setelah di hina Puti Galang banyak. Awalnya ia menolak berbagai pekerjaan dari ibu nya, lalu memilih belajar agama. Akhirnya, ia membuktikan dirinya dengan menghadapi hinaan Puti Galang banyak melalui pantun.</p>
-        
-        <h2 class="cursive title-gold" style="font-size: 3rem; margin: 20px 0;">Dilindungi Oleh</h2>
-        <p style="font-weight: bold; letter-spacing: 1px;">BAPAK FIRDAUS DELFI ANDI KADONA, M.PD</p>
+    <!-- ==================== ISI UNDANGAN (SESUAI 4 GAMBAR TERBARU) ==================== -->
+    <main>
 
-        <div class="pantun">
-            Baburu ruso ka Rimbo data,<br>
-            disinan banyak si buruang puyuah,<br>
-            kami baok carito lamo sarato pantun jo pitua,<br>
-            basuo dunsanak, hati sanang taruih basujuah
-            <br><br>
-            Kok Ado sumua di ladang,<br>
-            buleh Denai manumpang mandi,<br>
-            kok Ado umua Denai panjang ,<br>
-            nan di anjuang datanglah manjadi saksi
-        </div>
-    </section>
+        <!-- HALAMAN 1: INVITATION & LINGKARAN EMAS (Sesuai Gambar 4) -->
+        <section class="fade-in">
+            <h1 class="script-huge">Invitation</h1>
+            <div class="header-row">
+                <span class="sub-left">Pergelaran Randai</span>
+                <span class="sub-right">X.E10</span>
+            </div>
 
-    <!-- BAGIAN 3: STRUKTUR KELAS & RANDAI (Sesuai Foto 2) -->
-    <section id="struktur" class="fade-in">
-        <h1 class="title-main">Umbuik Mudo</h1>
-        <p style="font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;">Randai ini di bersamai oleh struktur kelas yang berkolaborasi dengan struktur randai</p>
-        
-        <div class="grid-2">
-            <div class="role-box">
-                <h3 class="cursive">Pembina</h3>
-                <p>Santa Alriko S.Sn</p>
-            </div>
-            <div class="role-box">
-                <h3 class="cursive">Wali Kelas</h3>
-                <p>Rozi Chandra.S.pd</p>
-            </div>
-            <div class="role-box">
-                <h3 class="cursive">Sutradara</h3>
-                <p>M. Triwanda Willy</p>
-            </div>
-            <div class="role-box">
-                <h3 class="cursive">Ketua Kelas</h3>
-                <p>Bayu Zulfahmi</p>
-            </div>
-            <div class="role-box">
-                <h3 class="cursive">Sekretaris Kelas</h3>
-                <p>Raisha Hana Syakira</p>
-            </div>
-            <div class="role-box">
-                <h3 class="cursive">Asisten Sutradara</h3>
-                <p>Bayu Zulfahmi</p>
-            </div>
-            <div class="role-box">
-                <h3 class="cursive">Wakil Ketua</h3>
-                <p>M. Triwanda Willy</p>
-            </div>
-            <div class="role-box">
-                <h3 class="cursive">Bendahara Kelas</h3>
-                <p>Keysha Billbina</p>
-            </div>
-            <div class="role-box">
-                <h3 class="cursive">Penata Artistik</h3>
-                <p>Zahira Mewinda</p>
-            </div>
-            <div class="role-box">
-                <h3 class="cursive">Bidang Tata Desain</h3>
-                <p>Aulia Husna<br>Defran Mangoloy .S.</p>
-            </div>
-            <div class="role-box">
-                <h3 class="cursive">Bidang Tata Busana</h3>
-                <p>Kanaya Andike Putri<br>falerina Aulya Rahmadani</p>
-            </div>
-            <div class="role-box">
-                <h3 class="cursive">Bidang Tata Rias</h3>
-                <p>Nazhifa Afifah</p>
-            </div>
-        </div>
-    </section>
+            <div class="date-line">Senin &nbsp; 14 Desember 2026</div>
+            <div class="script-role" style="font-size: 2.5rem;">Carito Randai</div>
 
-    <!-- BAGIAN 4: KREDIT TOKOH & TIM (Sesuai Foto 4) -->
-    <section id="kredit" class="fade-in">
-        <div class="detail-list">
-            <p><span class="role-title">Pembina:</span> Santa Alriko S.Sn</p>
-            <p><span class="role-title">Wali Kelas:</span> Rozi Chandra.S.pd</p>
-            <p><span class="role-title">Sutradara:</span> Muhammad Triwanda Willy</p>
-            <p><span class="role-title">Astrada:</span> Bayu Zulfahmi</p>
-            
-            <br>
-            <p class="role-title" style="text-decoration: underline;">Tokoh:</p>
-            <p>Umbuik Mudo: Bayu Zulfahmi</p>
-            <p>Mandeh Umbuik Mudo: Keysha Billbina</p>
-            <p>Tuanku Panjang Jangguik: Faturrahman Siddiq</p>
-            <p>Puti Galang Banyak: Aqila Saidatul Khaira</p>
-            <p>Mandeh Puti Galang Banyak: Raiya Hana Syakira</p>
-            <p>Ayah Puti Galang Banyak: Muhammad Rafandezka</p>
-            <p>Gurindam: Kanaya Andike Putri, Nayla Rahmandha Putri</p>
-            
-            <br>
-            <p class="role-title" style="text-decoration: underline;">Musik:</p>
-            <p>Gendang: Muhammad Triwanda Willy, Rayga Arya Oktaviano</p>
-            <p>Talempong: Keyza Nadira Alzahra, Azifa Calista, M.Rafa Adha</p>
-            <p>Tasa: Ahmad Faiz Abqory</p>
-            
-            <br>
-            <p><span class="role-title">Tari:</span> Bunga Edward, Zahira Mewinda, Viola Asyifa, Nazhifa Afifah, Nadia Akhmad Fakhira</p>
-            <p><span class="role-title">Legaran:</span> Alya Nadia Putri, Aurelia Athiva, Daifullah Shabhi, Febri Annisa, Hayfa Renata Dara, Kevin Khalfani Aric, M.Alif Rianto, Rabi Alrecha Ziqri, Revan Rahmat Fajar, Salwa Nur Fajriah</p>
-            <p><span class="role-title">Penata Artistik:</span> Zahira Mewinda</p>
-            <p><span class="role-title">Penata Kostum:</span> Kanaya Andike Putri, Falerina Aulya R</p>
-            <p><span class="role-title">Penata Rias:</span> Nazhifa Afifah</p>
-            <p><span class="role-title">Dokumentasi:</span> Defran Mangoloy S</p>
-            <p><span class="role-title">Pamflet&Undangan:</span> Aulia Husna</p>
-            <p><span class="role-title">Tim Kreatif:</span> Aulia Husna</p>
-            <p><span class="role-title">Adaptasi Ulang:</span> Zahira Mewinda</p>
-            <p><span class="role-title">Tim Konsumsi:</span> Viola Asyifa, Keyza Nadira Alzahra</p>
-        </div>
-    </section>
+            <div class="gold-ring">
+                <span>UMBUIK</span>
+                <span>MUDO</span>
+            </div>
 
-    <!-- JavaScript Vanilla untuk efek Scroll Fade-In -->
+            <p class="info-text">Pukul : 09.00 - selesai</p>
+            <p class="info-text">Kepada Yth. <span id="guest-inline">Kepala 1 SMAN Batusangkar</span></p>
+            <div class="lokasi-label">LOKASI</div>
+            <p class="info-text" style="font-weight: 600; letter-spacing: 1px;">SMAN 1 BATUSANGKAR</p>
+        </section>
+
+        <!-- HALAMAN 2: SALAM, SINOPSIS, PELINDUNG & PANTUN (Sesuai Gambar 2) -->
+        <section class="fade-in">
+            <div class="bismillah">﷽</div>
+            <p class="salam-text">
+                Assalamualaikum Warahmatullahi Wabarokatuh<br>
+                Dengan memohon ridho Allah SWT. Kami<br>
+                mengundang bapak/ibu untuk menghadiri pengelaran<br>
+                randai kelas X.E10
+            </p>
+
+            <h2 class="script-title">Umbuik Mudo</h2>
+
+            <p class="sinopsis-text">
+                Menceritakan kisah seorang pemuda bernama umbuik Mudo yang berjuang menjaga harga diri setelah di hina Puti Galang banyak. Awalnya ia menolak berbagai pekerjaan dari ibu nya, lalu memilih belajar agama. Akhirnya, ia membuktikan dirinya dengan menghadapi hinaan Puti Galang banyak melalui pantun.
+            </p>
+
+            <h3 class="script-role" style="font-size: 2.7rem;">Pelindung</h3>
+            <p class="pelindung-name">FIRDAUS DELFI ANDI KADONA, M.PD</p>
+
+            <div class="two-col-roles">
+                <div>
+                    <h4 class="script-role">Guru mata pelajaran</h4>
+                    <p class="role-person">Santa Alriko S.Sn</p>
+                </div>
+                <div>
+                    <h4 class="script-role">Wali Kelas</h4>
+                    <p class="role-person">Rozi Chandra.S,pd</p>
+                </div>
+            </div>
+
+            <div class="pantun-block">
+                <p>
+                    Kok Ado sumua di ladang,<br>
+                    boleh Denai manumpang mandi.<br>
+                    kok Ado umua Denai panjang ,<br>
+                    nan di anjuang datanglah manjadi saksi
+                </p>
+                <br>
+                <p>
+                    Baburu ruso ka Rimbo data,<br>
+                    disinan banyak si buruang puyuah,<br>
+                    kami baok carito lamo sarato pantun jo pitua,<br>
+                    basuo dunsanak, hati sanang taruih basujuah
+                </p>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: STRUKTUR KELAS, STRUKTUR RANDAI & MAPS (Sesuai Gambar 3) -->
+        <section class="fade-in">
+            <h2 class="script-huge" style="font-size: 4.1rem;">Umbuik Mudo</h2>
+            <p style="font-size: 0.95rem; letter-spacing: 0.8px; text-transform: uppercase; max-width: 580px; margin-bottom: 10px;">
+                RANDAI INI DI BERSAMAI OLEH STRUKTUR KELAS YANG BERKOLABORASI DENGAN STRUKTUR RANDAI
+            </p>
+
+            <div class="three-col-roles">
+                <div>
+                    <h4 class="script-role">Sutradara</h4>
+                    <p class="role-person">M. Triwanda Willy</p>
+                </div>
+                <div>
+                    <h4 class="script-role">Ketua Kelas</h4>
+                    <p class="role-person">Bayu Zulfahmi</p>
+                </div>
+                <div>
+                    <h4 class="script-role">Sekretaris kelas</h4>
+                    <p class="role-person">Raisha Hana Syakira</p>
+                </div>
+                <div>
+                    <h4 class="script-role">Asisten Sutradara</h4>
+                    <p class="role-person">Bayu Zulfahmi</p>
+                </div>
+                <div>
+                    <h4 class="script-role">Wakil Ketua</h4>
+                    <p class="role-person">M. Triwanda Willy</p>
+                </div>
+                <div>
+                    <h4 class="script-role">Bendahara Kelas</h4>
+                    <p class="role-person">Keysha Billbina</p>
+                </div>
+            </div>
+
+            <div class="two-col-roles">
+                <div>
+                    <h4 class="script-role">Penata Artistik</h4>
+                    <p class="role-person">Zahira Mewinda</p>
+                </div>
+                <div>
+                    <h4 class="script-role">Tata Desain</h4>
+                    <p class="role-person">Aulia Husna<br>Nayla Rahmandha Putri</p>
+                </div>
+                <div>
+                    <h4 class="script-role">Tata Busana</h4>
+                    <p class="role-person">Kanaya Andike Putri<br>Falerina Aulya Rahmadani</p>
+                </div>
+                <div>
+                    <h4 class="script-role">Tata Rias</h4>
+                    <p class="role-person">Nazhifa Afifah<br>Zaskia Alexa Bendria</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 14px;">
+                <h4 class="script-role">Maps</h4>
+                <a href="https://maps.app.goo.gl/1kEWfSvPjkqc4zur8" target="_blank" class="maps-link">
+                    https://maps.app.goo.gl/1kEWfSvPjkqc4zur8
+                </a>
+            </div>
+        </section>
+
+        <!-- HALAMAN 4: SUSUNAN PEMBINA, TOKOH, MUSIK & TIM (Sesuai Gambar 1) -->
+        <section class="fade-in">
+            <div class="credits-block">
+                <p><span class="label-bold">Pembina:</span><br>Santa Alriko S.Sn</p>
+                <p style="margin-top: 6px;"><span class="label-bold">Wali Kelas:</span><br>Rozi Chandra.S,pd</p>
+                <p style="margin-top: 6px;"><span class="label-bold">Sutradara:</span><br>Muhammad Triwanda Willy</p>
+                <p style="margin-top: 6px;"><span class="label-bold">Astrada:</span><br>Bayu Zulfahmi</p>
+
+                <div class="credits-group-head">Tokoh:</div>
+                <p>Umbuik Mudo: Bayu Zulfahmi</p>
+                <p>Mandeh Umbuik Mudo: Keysha Billbina</p>
+                <p>Tuanku Panjang Jangguik: Faturrahman Siddiq</p>
+                <p>Puti Galang Banyak: Aqila Saidatul Khaira</p>
+                <p>Mandeh Puti Galang Banyak: Raisha Hana Syakira</p>
+                <p>Ayah Puti Galang Banyak: Rayga Arya Oktaviano</p>
+                <p>Gurindam: Kanaya Andike Putri, Nayla Rahmandha Putri</p>
+
+                <div class="credits-group-head">Musik:</div>
+                <p>Gendang: Muhammad Triwanda Willy, Aulia Husna</p>
+                <p>Talempong: Keyza Nadira Alzahra, Azifa Calista</p>
+                <p>Tasa: Ahmad Faiz Abqory</p>
+                <p>Tari: Bunga Edward, Zahira Mewinda, Viola Asyifa, Nazhifa Afifah, Nadia Akhmad Fakhira</p>
+                <p>Legaran: Rabi Alrescha Ziqri, Muhammad Alif Rianto, Refan Rahmat Fajar, Dhaifullah Shabhi, Hayfa Renata Dara, Febri Annisa, Alya Nadiah Putri, Aurelia Athiva, Salwa Nur Fajriah, M Rafa Adha</p>
+                <p style="margin-top: 6px;">Penata Artistik: Zahira Mewinda</p>
+                <p>Penata Kostum: Kanaya Andike Putri, Falerina Aulya R</p>
+                <p>Penata Rias: Nazhifa Afifah, Zaskia Alexa Bendria</p>
+                <p>Dokumentasi: Kevin Khalfani Aric</p>
+                <p>Pamflet & Undangan: Aulia Husna, Nayla Rahmandha Putri</p>
+                <p>Tim Kreatif: Salwa Nur Fajriah, Alya Nadiah Putri, Aulia Husna</p>
+                <p>Adaptasi Ulang: Zahira Mewinda</p>
+                <p>Tim Konsumsi: Viola Asyifa, Keyza Nadira Alzahra, Muhammad Rafandezka</p>
+            </div>
+        </section>
+
+        <!-- HALAMAN 5: SAVE THE DATE & KIRIM UCAPAN (Menyatu Transparan di Atas bg.jpg) -->
+        <section class="fade-in">
+            <h2 class="script-title">Save The Date</h2>
+            <p style="font-size: 1.15rem;">Senin, 14 Desember 2026 • Pukul 09.00 WIB</p>
+
+            <div class="countdown-transparent">
+                <div class="cd-item"><span id="cd-days">00</span><small>Hari</small></div>
+                <div class="cd-item"><span id="cd-hours">00</span><small>Jam</small></div>
+                <div class="cd-item"><span id="cd-mins">00</span><small>Menit</small></div>
+                <div class="cd-item"><span id="cd-secs">00</span><small>Detik</small></div>
+            </div>
+
+            <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pergelaran+Randai+Umbuik+Mudo+X.E10&dates=20261214T020000Z/20261214T060000Z&location=SMAN+1+Batusangkar"
+               target="_blank"
+               class="btn-gold-outline"
+               style="margin-bottom: 34px; font-size: 0.95rem; padding: 10px 26px;">
+                Simpan ke Kalender
+            </a>
+
+            <h2 class="script-title" style="font-size: 3rem;">Kirim Ucapan</h2>
+            <form id="wish-form" class="wish-form-clean">
+                <input type="text" id="wish-name" class="wish-input" placeholder="Nama Anda" required>
+                <div class="radio-row">
+                    <label><input type="radio" name="hadir" value="Hadir" checked> Hadir</label>
+                    <label><input type="radio" name="hadir" value="Mungkin"> Mungkin</label>
+                    <label><input type="radio" name="hadir" value="Tidak Hadir"> Tidak Hadir</label>
+                </div>
+                <textarea id="wish-text" rows="3" class="wish-input" placeholder="Tulis ucapan & doa untuk kelas X.E10..." required></textarea>
+                <div style="text-align: center;">
+                    <button type="submit" class="btn-gold-outline">Kirim Ucapan</button>
+                </div>
+            </form>
+
+            <div id="wishes-list" class="wishes-scroll"></div>
+        </section>
+
+    </main>
+
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const faders = document.querySelectorAll('.fade-in');
+        document.addEventListener("DOMContentLoaded", () => {
+            /* 1. AMBIL NAMA TAMU DARI URL (?to=Nama atau /nama-tamu di Vercel) */
+            const params = new URLSearchParams(window.location.search);
+            let guest = params.get('to') || params.get('tamu');
 
-            const appearOptions = {
-                threshold: 0.15,
-                rootMargin: "0px 0px -50px 0px"
-            };
+            if (!guest) {
+                const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+                if (path && path !== 'index.html') {
+                    guest = decodeURIComponent(path.split('/').pop());
+                }
+            }
 
-            const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
-                entries.forEach(entry => {
-                    if (!entry.isIntersecting) {
-                        return;
-                    } else {
-                        entry.target.classList.add('visible');
-                        appearOnScroll.unobserve(entry.target);
-                    }
-                });
-            }, appearOptions);
+            if (guest) {
+                const formatted = guest
+                    .replace(/[-+]/g, ' ')
+                    .replace(/\b\w/g, c => c.toUpperCase());
+                document.getElementById('guest-name-target').textContent = formatted;
+                document.getElementById('guest-inline').textContent = formatted;
+                document.getElementById('wish-name').value = formatted;
+            }
 
-            faders.forEach(fader => {
-                appearOnScroll.observe(fader);
+            /* 2. BUKA UNDANGAN & PUTAR LAGU (lagu.mp3) */
+            const cover = document.getElementById('cover-screen');
+            const btnBuka = document.getElementById('btn-buka');
+            const audio = document.getElementById('bg-audio');
+            const musicBtn = document.getElementById('music-btn');
+            let isPlaying = false;
+
+            btnBuka.addEventListener('click', () => {
+                cover.classList.add('opened');
+                musicBtn.style.display = 'flex';
+                audio.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.classList.add('spin');
+                }).catch(() => {});
             });
+
+            musicBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    audio.pause();
+                    isPlaying = false;
+                    musicBtn.classList.remove('spin');
+                } else {
+                    audio.play();
+                    isPlaying = true;
+                    musicBtn.classList.add('spin');
+                }
+            });
+
+            /* 3. COUNTDOWN KE SENIN, 14 DESEMBER 2026 PUKUL 09:00 WIB */
+            const targetDate = new Date("December 14, 2026 09:00:00").getTime();
+            setInterval(() => {
+                const diff = targetDate - Date.now();
+                if (diff <= 0) return;
+                document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+            }, 1000);
+
+            /* 4. FORM KIRIM UCAPAN */
+            const form = document.getElementById('wish-form');
+            const list = document.getElementById('wishes-list');
+            const saved = JSON.parse(localStorage.getItem('xe10_ucapan_v2') || '[]');
+
+            const renderWish = (item) => {
+                const div = document.createElement('div');
+                div.className = 'wish-item';
+                div.innerHTML = `<strong>${item.nama}</strong> <em>(${item.status})</em><p style="margin-top:3px;">${item.pesan}</p>`;
+                list.prepend(div);
+            };
+            saved.forEach(renderWish);
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nama = document.getElementById('wish-name').value.trim();
+                const pesan = document.getElementById('wish-text').value.trim();
+                const status = document.querySelector('input[name="hadir"]:checked').value;
+                if (!nama || !pesan) return;
+
+                const data = { nama, status, pesan };
+                saved.push(data);
+                localStorage.setItem('xe10_ucapan_v2', JSON.stringify(saved));
+                renderWish(data);
+                document.getElementById('wish-text').value = '';
+            });
+
+            /* 5. ANIMASI SCROLL FADE-IN */
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
         });
     </script>
 </body>

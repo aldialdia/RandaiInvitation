@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/:tamu*",
+      "destination": "/index.html"
+    }
+  ]
+}
