@@ -31,7 +31,7 @@
             overflow-x: hidden;
         }
 
-        /* ================= BACKGROUND ASLI (bg.jpg) TANPA KARTU KOTAK ================= */
+        /* ================= BACKGROUND ASLI (bg.jpg) ================= */
         .bg-fixed {
             position: fixed;
             inset: 0;
@@ -42,16 +42,15 @@
             z-index: -2;
         }
 
-        /* Vignette tipis hanya di tepi layar agar teks putih tetap tajam terbaca */
         .bg-vignette {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at center, rgba(40, 12, 10, 0.15) 0%, rgba(28, 8, 6, 0.55) 100%);
+            background: radial-gradient(circle at center, rgba(40, 12, 10, 0.15) 0%, rgba(28, 8, 6, 0.58) 100%);
             z-index: -1;
             pointer-events: none;
         }
 
-        /* ================= COVER PEMBUKA (BUKA UNDANGAN + AUTOPLAY MUSIK) ================= */
+        /* ================= COVER PEMBUKA ================= */
         #cover-screen {
             position: fixed;
             inset: 0;
@@ -90,6 +89,16 @@
             line-height: 1.15;
             color: var(--text-white);
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .script-subtitle {
+            font-family: 'Great Vibes', cursive;
+            font-weight: normal;
+            font-size: 2.8rem;
+            line-height: 1.15;
+            color: var(--gold-bright);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+            margin-bottom: 12px;
         }
 
         .script-role {
@@ -147,22 +156,22 @@
             color: #2c0b08;
         }
 
-        /* ================= SECTION UTAMA (LANGSUNG DI ATAS BG.JPG) ================= */
+        /* ================= SECTION UTAMA ================= */
         main {
             width: 100%;
-            max-width: 720px;
+            max-width: 740px;
             margin: 0 auto;
         }
 
         section {
             min-height: 100svh;
-            padding: 55px 22px;
+            padding: 60px 22px;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.68);
         }
 
         .header-row {
@@ -192,7 +201,7 @@
             letter-spacing: 0.5px;
         }
 
-        /* Lingkaran Emas Umbuik Mudo (Persis Gambar 4) */
+        /* Lingkaran Emas Umbuik Mudo */
         .gold-ring {
             width: 225px;
             height: 225px;
@@ -228,7 +237,7 @@
             text-transform: uppercase;
         }
 
-        /* Bagian 2: Bismillah, Sinopsis, Pelindung & Pantun (Persis Gambar 2) */
+        /* Bagian 2: Bismillah, Sinopsis, Pelindung & Pantun */
         .bismillah {
             font-size: 2.4rem;
             margin-bottom: 6px;
@@ -243,7 +252,7 @@
 
         .sinopsis-text {
             font-size: 1.15rem;
-            line-height: 1.5;
+            line-height: 1.55;
             max-width: 580px;
             margin: 10px 0 16px 0;
         }
@@ -261,17 +270,17 @@
             grid-template-columns: 1fr 1fr;
             gap: 20px 36px;
             width: 100%;
-            max-width: 540px;
-            margin: 10px 0 20px 0;
+            max-width: 560px;
+            margin: 10px 0 16px 0;
         }
 
         .three-col-roles {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 22px 16px;
+            gap: 20px 16px;
             width: 100%;
             max-width: 680px;
-            margin: 18px 0;
+            margin: 10px 0 16px 0;
         }
 
         .role-person {
@@ -279,9 +288,16 @@
             line-height: 1.35;
         }
 
+        .divider-gold {
+            width: 180px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 26px auto;
+        }
+
         .pantun-block {
             font-size: 1.12rem;
-            line-height: 1.48;
+            line-height: 1.5;
             margin-top: 10px;
         }
 
@@ -296,24 +312,65 @@
             color: var(--gold-bright);
         }
 
-        /* Bagian 4: Kredit Tokoh & Tim (Persis Gambar 1) */
+        /* ================= REVISI 2: TOKOH & TIM DENGAN JARAK & CETAK TEBAL ================= */
         .credits-block {
-            font-size: 1.08rem;
-            line-height: 1.45;
+            font-size: 1.12rem;
+            line-height: 1.5;
             max-width: 620px;
-        }
-
-        .credits-block .label-bold {
-            font-weight: 700;
+            width: 100%;
         }
 
         .credits-group-head {
-            font-size: 1.22rem;
-            font-weight: 700;
-            margin: 14px 0 6px 0;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.6rem;
+            font-weight: normal;
+            color: var(--gold-bright);
+            margin: 26px 0 10px 0;
         }
 
-        /* Countdown & Ucapan Transparan Menyatu dengan Background */
+        .credit-entry {
+            margin-bottom: 14px; /* Jarak 1 baris kosong antar peran/divisi */
+        }
+
+        .credit-entry strong {
+            color: var(--gold-bright);
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        /* ================= REVISI 3: OUR MEMORIES GALLERY ================= */
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            width: 100%;
+            max-width: 620px;
+            margin-top: 18px;
+        }
+
+        .memory-frame {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border: 1.5px solid var(--gold);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+            background: rgba(36, 10, 8, 0.45);
+        }
+
+        .memory-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .memory-frame:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Countdown & Ucapan Transparan */
         .countdown-transparent {
             display: flex;
             justify-content: center;
@@ -322,8 +379,6 @@
         }
 
         .cd-item {
-            min-width: 68px;
-            padding: 10px 8px;
             border: 1.5px solid var(--gold);
             border-radius: 50%;
             width: 76px;
@@ -432,7 +487,7 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* Animasi Fade-In Halus */
+        /* Animasi Fade-In */
         .fade-in {
             opacity: 0;
             transform: translateY(24px);
@@ -450,12 +505,13 @@
             .gold-ring { width: 200px; height: 200px; }
             .gold-ring span { font-size: 1.9rem; }
             .cd-item { width: 66px; height: 66px; }
+            .memories-grid { grid-template-columns: 1fr; gap: 12px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- BACKGROUND UTAMA DARI FILE bg.jpg -->
+    <!-- BACKGROUND UTAMA -->
     <div class="bg-fixed"></div>
     <div class="bg-vignette"></div>
 
@@ -481,16 +537,16 @@
 
         <div class="guest-wrap">
             <p>Kepada Yth.</p>
-            <div id="guest-name-target" class="guest-name"></div>
+            <div id="guest-name-target" class="guest-name">Kepala 1 SMAN Batusangkar</div>
         </div>
 
         <button id="btn-buka" class="btn-gold-outline">Buka Undangan</button>
     </div>
 
-    <!-- ==================== ISI UNDANGAN (SESUAI 4 GAMBAR TERBARU) ==================== -->
+    <!-- ==================== ISI UNDANGAN ==================== -->
     <main>
 
-        <!-- HALAMAN 1: INVITATION & LINGKARAN EMAS (Sesuai Gambar 4) -->
+        <!-- HALAMAN 1: INVITATION & LINGKARAN EMAS -->
         <section class="fade-in">
             <h1 class="script-huge">Invitation</h1>
             <div class="header-row">
@@ -506,13 +562,13 @@
                 <span>MUDO</span>
             </div>
 
-            <p class="info-text">Pukul : 08.00 - selesai</p>
+            <p class="info-text">Pukul : 09.00 - selesai</p>
             <p class="info-text">Kepada Yth. <span id="guest-inline">Kepala 1 SMAN Batusangkar</span></p>
             <div class="lokasi-label">LOKASI</div>
             <p class="info-text" style="font-weight: 600; letter-spacing: 1px;">SMAN 1 BATUSANGKAR</p>
         </section>
 
-        <!-- HALAMAN 2: SALAM, SINOPSIS, PELINDUNG & PANTUN (Sesuai Gambar 2) -->
+        <!-- HALAMAN 2: SALAM, SINOPSIS, PELINDUNG & PANTUN -->
         <section class="fade-in">
             <div class="bismillah">﷽</div>
             <p class="salam-text">
@@ -559,28 +615,18 @@
             </div>
         </section>
 
-        <!-- HALAMAN 3: STRUKTUR KELAS, STRUKTUR RANDAI & MAPS (Sesuai Gambar 3) -->
+        <!-- HALAMAN 3: REVISI 1 - STRUKTUR KELAS & STRUKTUR RANDAI TERPISAH -->
         <section class="fade-in">
             <h2 class="script-huge" style="font-size: 4.1rem;">Umbuik Mudo</h2>
-            <p style="font-size: 0.95rem; letter-spacing: 0.8px; text-transform: uppercase; max-width: 580px; margin-bottom: 10px;">
+            <p style="font-size: 0.95rem; letter-spacing: 0.8px; text-transform: uppercase; max-width: 580px; margin-bottom: 18px;">
                 RANDAI INI DI BERSAMAI OLEH STRUKTUR KELAS YANG BERKOLABORASI DENGAN STRUKTUR RANDAI
             </p>
 
-            <div class="three-col-roles">
-                <div>
-                    <h4 class="script-role">Sutradara</h4>
-                    <p class="role-person">M. Triwanda Willy</p>
-                </div>
+            <!-- BLOK A: STRUKTUR KELAS -->
+            <h3 class="script-subtitle">Struktur Kelas X.E10</h3>
+            <div class="two-col-roles" style="max-width: 480px;">
                 <div>
                     <h4 class="script-role">Ketua Kelas</h4>
-                    <p class="role-person">Bayu Zulfahmi</p>
-                </div>
-                <div>
-                    <h4 class="script-role">Sekretaris kelas</h4>
-                    <p class="role-person">Raisha Hana Syakira</p>
-                </div>
-                <div>
-                    <h4 class="script-role">Asisten Sutradara</h4>
                     <p class="role-person">Bayu Zulfahmi</p>
                 </div>
                 <div>
@@ -588,16 +634,35 @@
                     <p class="role-person">M. Triwanda Willy</p>
                 </div>
                 <div>
+                    <h4 class="script-role">Sekretaris Kelas</h4>
+                    <p class="role-person">Raisha Hana Syakira</p>
+                </div>
+                <div>
                     <h4 class="script-role">Bendahara Kelas</h4>
                     <p class="role-person">Keysha Billbina</p>
                 </div>
             </div>
 
-            <div class="two-col-roles">
+            <div class="divider-gold"></div>
+
+            <!-- BLOK B: STRUKTUR RANDAI -->
+            <h3 class="script-subtitle">Struktur Randai</h3>
+            <div class="three-col-roles">
+                <div>
+                    <h4 class="script-role">Sutradara</h4>
+                    <p class="role-person">M. Triwanda Willy</p>
+                </div>
+                <div>
+                    <h4 class="script-role">Asisten Sutradara</h4>
+                    <p class="role-person">Bayu Zulfahmi</p>
+                </div>
                 <div>
                     <h4 class="script-role">Penata Artistik</h4>
                     <p class="role-person">Zahira Mewinda</p>
                 </div>
+            </div>
+
+            <div class="three-col-roles" style="margin-top: 6px;">
                 <div>
                     <h4 class="script-role">Tata Desain</h4>
                     <p class="role-person">Aulia Husna<br>Nayla Rahmandha Putri</p>
@@ -612,7 +677,7 @@
                 </div>
             </div>
 
-            <div style="margin-top: 14px;">
+            <div style="margin-top: 22px;">
                 <h4 class="script-role">Maps</h4>
                 <a href="https://maps.app.goo.gl/1kEWfSvPjkqc4zur8" target="_blank" class="maps-link">
                     https://maps.app.goo.gl/1kEWfSvPjkqc4zur8
@@ -620,44 +685,173 @@
             </div>
         </section>
 
-        <!-- HALAMAN 4: SUSUNAN PEMBINA, TOKOH, MUSIK & TIM (Sesuai Gambar 1) -->
+        <!-- HALAMAN 4: REVISI 2 - TOKOH & TIM DENGAN JARAK BARIS & CETAK TEBAL -->
         <section class="fade-in">
             <div class="credits-block">
-                <p><span class="label-bold">Pembina:</span><br>Santa Alriko S.Sn</p>
-                <p style="margin-top: 6px;"><span class="label-bold">Wali Kelas:</span><br>Rozi Chandra.S,pd</p>
-                <p style="margin-top: 6px;"><span class="label-bold">Sutradara:</span><br>Muhammad Triwanda Willy</p>
-                <p style="margin-top: 6px;"><span class="label-bold">Astrada:</span><br>Bayu Zulfahmi</p>
+                <div class="credit-entry">
+                    <strong>Pembina:</strong><br>
+                    Santa Alriko S.Sn
+                </div>
 
-                <div class="credits-group-head">Tokoh:</div>
-                <p>Umbuik Mudo: Bayu Zulfahmi</p>
-                <p>Mandeh Umbuik Mudo: Keysha Billbina</p>
-                <p>Tuanku Panjang Jangguik: Faturrahman Siddiq</p>
-                <p>Puti Galang Banyak: Aqila Saidatul Khaira</p>
-                <p>Mandeh Puti Galang Banyak: Raisha Hana Syakira</p>
-                <p>Ayah Puti Galang Banyak: Rayga Arya Oktaviano</p>
-                <p>Gurindam: Kanaya Andike Putri, Nayla Rahmandha Putri</p>
+                <div class="credit-entry">
+                    <strong>Wali Kelas:</strong><br>
+                    Rozi Chandra.S,pd
+                </div>
 
-                <div class="credits-group-head">Musik:</div>
-                <p>Gendang: Muhammad Triwanda Willy, Aulia Husna</p>
-                <p>Talempong: Keyza Nadira Alzahra, Azifa Calista</p>
-                <p>Tasa: Ahmad Faiz Abqory</p>
-                <p>Tari: Bunga Edward, Zahira Mewinda, Viola Asyifa, Nazhifa Afifah, Nadia Akhmad Fakhira</p>
-                <p>Legaran: Rabi Alrescha Ziqri, Muhammad Alif Rianto, Refan Rahmat Fajar, Dhaifullah Shabhi, Hayfa Renata Dara, Febri Annisa, Alya Nadiah Putri, Aurelia Athiva, Salwa Nur Fajriah, M Rafa Adha</p>
-                <p style="margin-top: 6px;">Penata Artistik: Zahira Mewinda</p>
-                <p>Penata Kostum: Kanaya Andike Putri, Falerina Aulya R</p>
-                <p>Penata Rias: Nazhifa Afifah, Zaskia Alexa Bendria</p>
-                <p>Dokumentasi: Kevin Khalfani Aric</p>
-                <p>Pamflet & Undangan: Aulia Husna, Nayla Rahmandha Putri</p>
-                <p>Tim Kreatif: Salwa Nur Fajriah, Alya Nadiah Putri, Aulia Husna</p>
-                <p>Adaptasi Ulang: Zahira Mewinda</p>
-                <p>Tim Konsumsi: Viola Asyifa, Keyza Nadira Alzahra, Muhammad Rafandezka</p>
+                <div class="credit-entry">
+                    <strong>Sutradara:</strong><br>
+                    Muhammad Triwanda Willy
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Astrada:</strong><br>
+                    Bayu Zulfahmi
+                </div>
+
+                <div class="divider-gold"></div>
+
+                <h3 class="credits-group-head">Tokoh</h3>
+
+                <div class="credit-entry">
+                    <strong>Umbuik Mudo:</strong><br>
+                    Bayu Zulfahmi
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Mandeh Umbuik Mudo:</strong><br>
+                    Keysha Billbina
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Tuanku Panjang Jangguik:</strong><br>
+                    Faturrahman Siddiq
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Puti Galang Banyak:</strong><br>
+                    Aqila Saidatul Khaira
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Mandeh Puti Galang Banyak:</strong><br>
+                    Raisha Hana Syakira
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Ayah Puti Galang Banyak:</strong><br>
+                    Rayga Arya Oktaviano
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Gurindam:</strong><br>
+                    Kanaya Andike Putri, Nayla Rahmandha Putri
+                </div>
+
+                <div class="divider-gold"></div>
+
+                <h3 class="credits-group-head">Musik, Tari & Tim Produksi</h3>
+
+                <div class="credit-entry">
+                    <strong>Gendang:</strong><br>
+                    Muhammad Triwanda Willy, Aulia Husna
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Talempong:</strong><br>
+                    Keyza Nadira Alzahra, Azifa Calista
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Tasa:</strong><br>
+                    Ahmad Faiz Abqory
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Tari:</strong><br>
+                    Bunga Edward, Zahira Mewinda, Viola Asyifa, Nazhifa Afifah, Nadia Akhmad Fakhira
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Legaran:</strong><br>
+                    Rabi Alrescha Ziqri, Muhammad Alif Rianto, Refan Rahmat Fajar, Dhaifullah Shabhi, Hayfa Renata Dara, Febri Annisa, Alya Nadiah Putri, Aurelia Athiva, Salwa Nur Fajriah, M Rafa Adha
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Penata Artistik:</strong><br>
+                    Zahira Mewinda
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Penata Kostum:</strong><br>
+                    Kanaya Andike Putri, Falerina Aulya R
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Penata Rias:</strong><br>
+                    Nazhifa Afifah, Zaskia Alexa Bendria
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Dokumentasi:</strong><br>
+                    Kevin Khalfani Aric
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Pamflet & Undangan:</strong><br>
+                    Aulia Husna, Nayla Rahmandha Putri
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Tim Kreatif:</strong><br>
+                    Salwa Nur Fajriah, Alya Nadiah Putri, Aulia Husna
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Adaptasi Ulang:</strong><br>
+                    Zahira Mewinda
+                </div>
+
+                <div class="credit-entry">
+                    <strong>Tim Konsumsi:</strong><br>
+                    Viola Asyifa, Keyza Nadira Alzahra, Muhammad Rafandezka
+                </div>
             </div>
         </section>
 
-        <!-- HALAMAN 5: SAVE THE DATE & KIRIM UCAPAN (Menyatu Transparan di Atas bg.jpg) -->
+        <!-- HALAMAN 5: REVISI 3 - OUR MEMORIES (GALERI FOTO) -->
+        <section class="fade-in">
+            <h2 class="script-title">Our Memories</h2>
+            <p style="font-size: 1.1rem; max-width: 500px; color: var(--text-cream);">
+                Momen kebersamaan dan persiapan pergelaran seni randai kelas X.E10
+            </p>
+
+            <!-- Ganti nama file foto1.jpg s.d. foto6.jpg sesuai nama file fotomu di folder -->
+            <div class="memories-grid">
+                <div class="memory-frame">
+                    <img src="foto1.jpg" alt="Dokumentasi Randai X.E10 - 1">
+                </div>
+                <div class="memory-frame">
+                    <img src="foto2.jpg" alt="Dokumentasi Randai X.E10 - 2">
+                </div>
+                <div class="memory-frame">
+                    <img src="foto3.jpg" alt="Dokumentasi Randai X.E10 - 3">
+                </div>
+                <div class="memory-frame">
+                    <img src="foto4.jpg" alt="Dokumentasi Randai X.E10 - 4">
+                </div>
+                <!-- <div class="memory-frame">
+                    <img src="foto5.jpg" alt="Dokumentasi Randai X.E10 - 5">
+                </div>
+                <div class="memory-frame">
+                    <img src="foto6.jpg" alt="Dokumentasi Randai X.E10 - 6">
+                </div> -->
+            </div>
+        </section>
+
+        <!-- HALAMAN 6: SAVE THE DATE & KIRIM UCAPAN -->
         <section class="fade-in">
             <h2 class="script-title">Save The Date</h2>
-            <p style="font-size: 1.15rem;">Senin, 14 Desember 2026 • Pukul 08.00 WIB</p>
+            <p style="font-size: 1.15rem;">Senin, 14 Desember 2026 • Pukul 09.00 WIB</p>
 
             <div class="countdown-transparent">
                 <div class="cd-item"><span id="cd-days">00</span><small>Hari</small></div>
@@ -743,7 +937,7 @@
             });
 
             /* 3. COUNTDOWN KE SENIN, 14 DESEMBER 2026 PUKUL 09:00 WIB */
-            const targetDate = new Date("December 14, 2026 08:00:00").getTime();
+            const targetDate = new Date("December 14, 2026 09:00:00").getTime();
             setInterval(() => {
                 const diff = targetDate - Date.now();
                 if (diff <= 0) return;
@@ -756,7 +950,7 @@
             /* 4. FORM KIRIM UCAPAN */
             const form = document.getElementById('wish-form');
             const list = document.getElementById('wishes-list');
-            const saved = JSON.parse(localStorage.getItem('xe10_ucapan_v2') || '[]');
+            const saved = JSON.parse(localStorage.getItem('xe10_ucapan_v3') || '[]');
 
             const renderWish = (item) => {
                 const div = document.createElement('div');
@@ -775,7 +969,7 @@
 
                 const data = { nama, status, pesan };
                 saved.push(data);
-                localStorage.setItem('xe10_ucapan_v2', JSON.stringify(saved));
+                localStorage.setItem('xe10_ucapan_v3', JSON.stringify(saved));
                 renderWish(data);
                 document.getElementById('wish-text').value = '';
             });
